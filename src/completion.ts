@@ -152,28 +152,30 @@ export function buildSpecText(
   return { spec, text }
 }
 
-function getCarapaceSpecsDir(): string {
-  if (process.env.CARAPACE_SPECS_DIR) return process.env.CARAPACE_SPECS_DIR
-  const homeDir = os.homedir()
-  switch (os.platform()) {
+// Carapace reads $XDG_CONFIG_HOME/carapace/specs whenever XDG_CONFIG_HOME is set, on macOS too, so specs go there first
+export function getCarapaceSpecsDir({
+  env = process.env,
+  platform = os.platform(),
+  homeDir = os.homedir(),
+}: {
+  env?: Record<string, string | undefined>
+  platform?: NodeJS.Platform
+  homeDir?: string
+} = {}): string {
+  if (env.CARAPACE_SPECS_DIR) return env.CARAPACE_SPECS_DIR
+  if (env.XDG_CONFIG_HOME)
+    return path.join(env.XDG_CONFIG_HOME, 'carapace/specs')
+  switch (platform) {
     case 'darwin':
       return path.join(homeDir, 'Library/Application Support/carapace/specs')
-    case 'win32': {
-      const localAppData =
-        process.env.LOCALAPPDATA || path.join(homeDir, 'AppData/Local')
-      return path.join(localAppData, 'carapace/specs')
-    }
-    default: {
-      const configHome =
-        process.env.XDG_CONFIG_HOME || path.join(homeDir, '.config')
-      return path.join(configHome, 'carapace/specs')
-    }
+    case 'win32':
+      return path.join(
+        env.LOCALAPPDATA || path.join(homeDir, 'AppData/Local'),
+        'carapace/specs',
+      )
+    default:
+      return path.join(homeDir, '.config/carapace/specs')
   }
-}
-
-type InstallOptions = {
-  specsDir?: string
-  quiet?: boolean
 }
 
 export async function installCompletion(

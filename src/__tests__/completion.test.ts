@@ -3,7 +3,11 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { Command } from '../Command'
-import { buildSpecText, installCompletion } from '../completion'
+import {
+  buildSpecText,
+  getCarapaceSpecsDir,
+  installCompletion,
+} from '../completion'
 
 describe('buildSpecText()', () => {
   test('returns undefined when no name or no commands', () => {
@@ -245,5 +249,35 @@ describe('installCompletion()', () => {
     await installCompletion(c, { specsDir: tmpDir })
     const stat2 = fs.statSync(path.join(tmpDir, 'myapp.yaml'))
     expect(stat1.mtimeMs).toBe(stat2.mtimeMs)
+  })
+})
+
+describe('getCarapaceSpecsDir()', () => {
+  const homeDir = '/home/user'
+
+  test('CARAPACE_SPECS_DIR wins', () => {
+    const env = { CARAPACE_SPECS_DIR: '/specs', XDG_CONFIG_HOME: '/xdg' }
+    expect(getCarapaceSpecsDir({ env, platform: 'darwin', homeDir })).toBe(
+      '/specs',
+    )
+  })
+
+  test('XDG_CONFIG_HOME on macOS', () => {
+    const env = { XDG_CONFIG_HOME: '/xdg' }
+    expect(getCarapaceSpecsDir({ env, platform: 'darwin', homeDir })).toBe(
+      '/xdg/carapace/specs',
+    )
+  })
+
+  test('Application Support on macOS without XDG_CONFIG_HOME', () => {
+    expect(getCarapaceSpecsDir({ env: {}, platform: 'darwin', homeDir })).toBe(
+      '/home/user/Library/Application Support/carapace/specs',
+    )
+  })
+
+  test('~/.config on Linux without XDG_CONFIG_HOME', () => {
+    expect(getCarapaceSpecsDir({ env: {}, platform: 'linux', homeDir })).toBe(
+      '/home/user/.config/carapace/specs',
+    )
   })
 })

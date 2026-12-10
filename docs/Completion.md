@@ -26,6 +26,7 @@ Completion values are passed as the third argument to `.add()`:
 
 On each run, Script.js automatically generates a Carapace spec YAML file based on your command definitions and writes it to the Carapace specs directory:
 
+- **`$XDG_CONFIG_HOME` set** (any platform, as Carapace reads it): `$XDG_CONFIG_HOME/carapace/specs/`
 - **macOS**: `~/Library/Application Support/carapace/specs/`
 - **Linux**: `~/.config/carapace/specs/`
 - **Windows**: `%LOCALAPPDATA%/carapace/specs/`
