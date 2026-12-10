@@ -720,7 +720,7 @@ export class Command<Args extends unknown[] = any[], Opts = any> {
     for (let i = 0; i < command.arguments.length; i++) {
       const arg = command.arguments[i]
       if (arg.required && positionals[i] == null) {
-        return `Missing required argument: ${arg.rawName}`
+        return `Missing required argument: ${arg.rawName}${Command.#expectedText(arg.completion)}`
       }
     }
     return null
@@ -732,10 +732,16 @@ export class Command<Args extends unknown[] = any[], Opts = any> {
   ): string | null {
     for (const opt of registeredOptions) {
       if (opt.required && options[opt.attributeName] == null) {
-        return `Missing required value for option: ${opt}`
+        return `Missing required value for option: ${opt}${Command.#expectedText(opt.completion)}`
       }
     }
     return null
+  }
+
+  // A missing value's fixed choices, so the error says what to pass, as in ' (expected: a, b)'
+  static #expectedText(completion: Argument['completion']): string {
+    const keys = staticChoices(completion)
+    return keys ? ` (expected: ${keys.join(', ')})` : ''
   }
 
   static #validateChoices(command: Command, positionals: any[]): string | null {

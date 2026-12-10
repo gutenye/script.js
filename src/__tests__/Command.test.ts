@@ -924,6 +924,34 @@ describe('usage errors', () => {
     expect(exitCode).toBe(2)
   })
 
+  test('a missing argument with choices lists them', async () => {
+    const c = new Command()
+    const action = mock()
+    c.cmd('keys').add('<purpose>', 'Purpose', ['binauth', 'seed']).add(action)
+
+    const { errors, exitCode } = await parseCapturingExit(c, ['keys'])
+
+    expect(action).not.toHaveBeenCalled()
+    expect(errors[0]).toContain(
+      'Missing required argument: <purpose> (expected: binauth, seed)',
+    )
+    expect(exitCode).toBe(2)
+  })
+
+  test('a missing option value with choices lists them', async () => {
+    const c = new Command()
+    const action = mock()
+    c.cmd('run').add('--mode <mode>', 'Mode', ['fast', 'slow']).add(action)
+
+    const { errors, exitCode } = await parseCapturingExit(c, ['run', '--mode'])
+
+    expect(action).not.toHaveBeenCalled()
+    expect(errors[0]).toContain(
+      'Missing required value for option: --mode <mode> (expected: fast, slow)',
+    )
+    expect(exitCode).toBe(2)
+  })
+
   test('an invalid option choice exits with an error', async () => {
     const c = new Command()
     const action = mock()
