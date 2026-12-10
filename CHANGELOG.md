@@ -1,3 +1,9 @@
+## [9.6.0](https://github.com/gutenye/script.js/compare/v9.5.0...v9.6.0) (2026-12-10)
+
+### Features
+
+* **command:** list an argument's choices when its value is missing ([0ca94a1](https://github.com/gutenye/script.js/commit/0ca94a1c8317ad14f04b8118d05b3135f9a59cb7))
+
 ## [9.5.0](https://github.com/gutenye/script.js/compare/v9.4.0...v9.5.0) (2026-11-21)
 
 ### Features
