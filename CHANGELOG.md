@@ -1,3 +1,9 @@
+## [9.6.1](https://github.com/gutenye/script.js/compare/v9.6.0...v9.6.1) (2026-12-10)
+
+### Bug Fixes
+
+* **completion:** write specs under XDG_CONFIG_HOME when it is set, where Carapace reads them ([96117c3](https://github.com/gutenye/script.js/commit/96117c3ed5c74f0f9ec86a98817f14ee48e22a43))
+
 ## [9.6.0](https://github.com/gutenye/script.js/compare/v9.5.0...v9.6.0) (2026-12-10)
 
 ### Features
