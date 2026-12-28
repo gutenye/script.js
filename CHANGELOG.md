@@ -1,3 +1,9 @@
+## [9.6.2](https://github.com/gutenye/script.js/compare/v9.6.1...v9.6.2) (2026-12-28)
+
+### Bug Fixes
+
+* preserve leading commas in executable names ([617a912](https://github.com/gutenye/script.js/commit/617a912a0364402e937f023147b861d86c5128c5))
+
 ## [9.6.1](https://github.com/gutenye/script.js/compare/v9.6.0...v9.6.1) (2026-12-10)
 
 ### Bug Fixes
