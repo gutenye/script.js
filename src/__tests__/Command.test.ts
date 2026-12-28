@@ -10,6 +10,13 @@ describe('name()', () => {
     expect(c.description).toBe('My application')
     expect(c.aliases).toEqual(['m'])
   })
+  test('preserves a leading comma in help and completion', () => {
+    const c = new Command().name(',install, i', 'Install a command')
+    c.cmd('pipx', 'Install pipx')
+    expect(c.aliases).toEqual(['i'])
+    expect(c.helpText()).toContain('Usage: ,install')
+    expect(buildSpecText(c)?.spec.name).toBe(',install')
+  })
 })
 
 describe('command()', () => {

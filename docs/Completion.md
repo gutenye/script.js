@@ -24,6 +24,8 @@ Completion values are passed as the third argument to `.add()`:
 
 ## How It Works
 
+For a comma-prefixed executable, use `app.name(",name", description)` so usage and the generated `,name.yaml` spec match the command.
+
 On each run, Script.js automatically generates a Carapace spec YAML file based on your command definitions and writes it to the Carapace specs directory:
 
 - **`$XDG_CONFIG_HOME` set** (any platform, as Carapace reads it): `$XDG_CONFIG_HOME/carapace/specs/`

@@ -73,7 +73,8 @@ export class Command<Args extends unknown[] = any[], Opts = any> {
   #order = Command.#nextOrder++
 
   name(inputName: string, description = '') {
-    const { name, aliases } = this.#parseAliases(inputName)
+    // A leading comma is part of a standalone executable name.
+    const { name, aliases } = this.#parseAliases(inputName.trim(), /(?<!^),/)
     this._name = name
     this.aliases = aliases
     this.description = description
@@ -838,8 +839,8 @@ export class Command<Args extends unknown[] = any[], Opts = any> {
     )
   }
 
-  #parseAliases(inputName: string) {
-    const names = inputName.split(',').map((alias) => alias.trim())
+  #parseAliases(inputName: string, separator: string | RegExp = ',') {
+    const names = inputName.split(separator).map((alias) => alias.trim())
     // Single-word entries after a multi-word entry inherit its prefix
     // e.g. 'web d, dev' → ['web d', 'web dev']
     // e.g. 'wd, web d, dev' → ['wd', 'web d', 'web dev']
